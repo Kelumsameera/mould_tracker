@@ -6,7 +6,7 @@ export const DEFAULT_ZONES = [
   { code: "FLK", name: "FLK", sortOrder: 1 },
   { code: "CCI", name: "CCI", sortOrder: 2 }
 ];
-export const DEFAULT_LAYOUT = { rowFrom: "A", rowTo: "C", palletFrom: 1, palletTo: 3, from: 1, to: 4 };
+export const DEFAULT_LAYOUT = { rowFrom: "A", rowTo: "C", palletFrom: 1, palletTo: 3, from: 1, to: 10 };
 
 const letters = (fromLetter, toLetter) => {
   const a = fromLetter.toUpperCase().charCodeAt(0);

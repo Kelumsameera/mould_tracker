@@ -34,13 +34,13 @@ test("rack view includes item thumbnails, falls back to originals, and keeps ite
   assert.deepEqual(items.map(i => i.itemId), ["P1", "P2", "P3"]);
 });
 
-test("three racks, three pallets and four positions generate 36 distinct locations per zone", () => {
+test("three racks, three pallets and ten positions generate 90 distinct locations per zone", () => {
   const racks = buildRacks({ zone: "FLK", ...DEFAULT_LAYOUT });
-  assert.equal(racks.length, 36);
-  assert.equal(new Set(racks.map(r => r.locationId)).size, 36);
+  assert.equal(racks.length, 90);
+  assert.equal(new Set(racks.map(r => r.locationId)).size, 90);
   assert.equal(racks[0].locationId, "FLK-A-P1-1");
-  assert.equal(racks[4].locationId, "FLK-A-P2-1");
-  assert.equal(racks.at(-1).locationId, "FLK-C-P3-4");
+  assert.equal(racks[10].locationId, "FLK-A-P2-1");
+  assert.equal(racks.at(-1).locationId, "FLK-C-P3-10");
   assert.ok(racks.every(r => r.capacity === 1));
   for (const patch of [{ palletFrom: 0 }, { palletFrom: 4, palletTo: 2 }, { palletTo: undefined }, { palletTo: 100 }]) {
     assert.throws(() => buildRacks({ zone: "FLK", ...DEFAULT_LAYOUT, ...patch }), /Pallets/);

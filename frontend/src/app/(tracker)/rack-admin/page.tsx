@@ -24,7 +24,7 @@ export default function RackAdminPage() {
     rowFrom: "A",
     rowTo: "C",
     from: "1",
-    to: "4",
+    to: "10",
     palletFrom: "1",
     palletTo: "3",
     capacity: "1",
@@ -166,7 +166,7 @@ export default function RackAdminPage() {
 
   // UI and inline Tailwind styles
   return (
-    <main className="pt-5 pb-0 pr-[calc(var(--s4)+var(--safe-r))] pl-[calc(var(--s4)+var(--safe-l))] md:pt-6 md:px-6 xl:pt-8 xl:px-8 max-w-[1100px]">
+    <main className="pt-5 pb-0 pr-[calc(var(--s4)+var(--safe-r))] pl-[calc(var(--s4)+var(--safe-l))] md:pt-6 md:pl-3 md:pr-1 xl:pt-8">
       {!canEdit && (
         <div className="bg-warn-bg text-warn-ink rounded-md p-3 text-sm font-bold mb-3 flex gap-2 items-start">
           {translations.rackAdmin.readOnly}
@@ -180,7 +180,7 @@ export default function RackAdminPage() {
         {zones.map((z) => (
           <div
             key={z.id}
-            className="bg-surface border border-solid border-line rounded-lg p-3 mb-4"
+            className="bg-surface border border-solid border-line rounded-lg px-1 py-2 mb-4"
           >
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <b>{z.code}</b>

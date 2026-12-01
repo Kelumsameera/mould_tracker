@@ -24,7 +24,7 @@ Route `/rack-admin`. Changes require `racks.manage`, which can be assigned throu
 | Action | Rules |
 |---|---|
 | Add one position | Zone, Rack (1–3 letters), Pallet/level (1–99), Position (1–999), Note (300). Location ID = `ZONE-RACK-PLEVEL-POSITION`, e.g. `FLK-A-P1-1`. Capacity is one mould. |
-| Bulk generate positions | Rack letters, pallet range and position range. **Preview** shows new, restored and existing positions before creation. The default is A–C, P1–P3, positions 1–4 (36 per zone); at most 2000 can be generated in one request. |
+| Bulk generate positions | Rack letters, pallet range and position range. **Preview** shows new, restored and existing positions before creation. The default is A–C, P1–P3, positions 1–10 (90 per zone); at most 2000 can be generated in one request. |
 | Edit position | Rack, pallet, position, in use and note. A code change is audited as `rack.renamed`. Capacity stays one. |
 | Delete rack | Refused while it holds moulds: move them or disable the rack. |
 | Delete row | Refused while any rack in the row holds moulds. |

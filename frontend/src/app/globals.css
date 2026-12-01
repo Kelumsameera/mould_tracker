@@ -32,7 +32,7 @@
   --tap: 44px;
   --nav-h: 64px;
   --rail-w: 76px;
-  --side-w: 264px;
+  --side-w: 216px;
   --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
   --fast: 0.16s;
   --med: 0.24s;
@@ -261,7 +261,7 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-ui);
-    font-size: 15.5px;
+    font-size: 14px;
     line-height: var(--lh);
     font-feature-settings: "tnum" 1;
     -webkit-font-smoothing: antialiased;

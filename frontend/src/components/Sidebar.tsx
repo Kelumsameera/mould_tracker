@@ -110,7 +110,7 @@ export default function Sidebar({ open, translations, lang, user, view, sync, sy
     adminLinks.push({ key: "audit", label: translations.nav.audit, icon: "audit" });
   }
   const itemBase =
-    "relative no-underline flex items-center gap-3 w-full min-h-tap px-3 py-0 border-0 rounded-sm bg-transparent text-[#b9c5cd] text-[14.5px] font-medium text-left cursor-pointer whitespace-nowrap hover:bg-white/6 hover:text-white " +
+    "relative no-underline flex items-center gap-3 w-full min-h-tap px-3 py-0 border-0 rounded-sm bg-transparent text-[#b9c5cd] text-[13px] font-medium text-left cursor-pointer whitespace-nowrap hover:bg-white/6 hover:text-white " +
     RAIL_ITEM;
   const renderNavItem = ({ key, label, icon }: { key: PageName; label: string; icon: IconName }) => (
     <Link

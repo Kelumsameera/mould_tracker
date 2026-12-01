@@ -25,7 +25,7 @@ export default function RackOverview({ zones, waiting, translations: t, error, l
   const matches = useMemo(() => needle ? new Set(zones.flatMap(z => z.racks).filter(r => [r.locationId, r.code, ...r.moulds.flatMap(m => [m.toolId, m.size || "", ...(m.items || []).flatMap(i => [i.itemId, i.description])])].some(value => matchesQuery([value], needle))).map(r => r.id)) : undefined, [zones, needle]);
   const rows = racks.filter(r => (!matches || matches.has(r.id)) && (!selectedId || r.id === selectedId)).flatMap(r => r.moulds.map(m => ({ rack: r, mould: m })));
   const Root = embedded ? "div" : "main";
-  return <Root className={embedded ? "" : "p-4 md:p-6 xl:p-8 max-w-[1680px]"}>
+  return <Root className={embedded ? "" : "p-4 md:pl-3 md:pr-1 md:py-3"}>
     <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
       <div><h2 className="text-2xl font-extrabold">{text.title}</h2><p className="text-sm text-ink-soft mt-1">{text.format}: <b className="text-action">A - P1 - 1</b> <span className="ml-2">{text.formatHint}</span></p></div>
       <label className="text-sm font-bold">{t.rackAdmin.zone}<select className="block min-h-11 mt-1 rounded-md border border-line bg-surface px-3 text-ink" value={zoneCode} onChange={e => { setZoneCode(e.target.value); setSelectedId(null); }}><option value="">{t.racks.all}</option>{zones.map(z => <option key={z.code} value={z.code}>{z.name}</option>)}</select></label>
