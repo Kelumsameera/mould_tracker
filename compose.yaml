@@ -46,6 +46,8 @@ services:
       COOKIE_SAME_SITE: lax
       WEBAUTHN_ORIGIN: ${WEBAUTHN_ORIGIN:-}
       WEBAUTHN_RP_ID: ${WEBAUTHN_RP_ID:-}
+    volumes:
+      - uploads:/app/uploads
     networks: [default, database]
     depends_on:
       mongo-init:
@@ -82,3 +84,4 @@ networks:
 volumes:
   mongo-data:
   mongo-config:
+  uploads:

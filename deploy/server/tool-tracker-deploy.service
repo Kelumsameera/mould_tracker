@@ -1,0 +1,11 @@
+[Unit]
+Description=Tool tracker: deploy main from GitHub after CI passes
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# Runs a copy outside the checkout, so a deploy never rewrites the running script.
+ExecStart=/usr/local/lib/tool-tracker-deploy/auto-deploy.sh
+TimeoutStartSec=30min
