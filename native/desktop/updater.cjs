@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
-const FEED = 'https://tools.192.168.0.116.sslip.io:8444/downloads/';
+const FEED = 'https://tools.192.168.0.130.sslip.io:8444/downloads/';
 const CHECK_EVERY = 6 * 60 * 60 * 1000;
 let busy = false;
 

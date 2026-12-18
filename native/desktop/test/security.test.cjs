@@ -36,19 +36,19 @@ test('remote web content has no Node access or popup windows', async () => {
 test('only the exact factory HTTPS origin can navigate or redirect', async () => {
   const { pageEvents } = await launch();
   for (const name of ['will-navigate', 'will-redirect']) {
-    for (const url of ['http://tools.192.168.0.116.sslip.io:8444/', 'https://tools.192.168.0.116.sslip.io:8444.attacker.example/', 'https://tools.192.168.0.116.sslip.io/', 'file:///C:/Windows/win.ini', 'javascript:alert(1)']) {
+    for (const url of ['http://tools.192.168.0.130.sslip.io:8444/', 'https://tools.192.168.0.130.sslip.io:8444.attacker.example/', 'https://tools.192.168.0.130.sslip.io/', 'file:///C:/Windows/win.ini', 'javascript:alert(1)']) {
       let blocked = false;
       pageEvents[name]({ preventDefault() { blocked = true; } }, url);
       assert.equal(blocked, true, url);
     }
     let blocked = false;
-    pageEvents[name]({ preventDefault() { blocked = true; } }, 'https://tools.192.168.0.116.sslip.io:8444/api/auth/me');
+    pageEvents[name]({ preventDefault() { blocked = true; } }, 'https://tools.192.168.0.130.sslip.io:8444/api/auth/me');
     assert.equal(blocked, false);
   }
 });
 test('invalid factory certificates are rejected rather than bypassed', async () => {
   const { appEvents } = await launch(); let accepted;
-  appEvents['certificate-error']({ preventDefault() {} }, {}, 'https://tools.192.168.0.116.sslip.io:8444/', 'invalid', {}, (value) => { accepted = value; });
+  appEvents['certificate-error']({ preventDefault() {} }, {}, 'https://tools.192.168.0.130.sslip.io:8444/', 'invalid', {}, (value) => { accepted = value; });
   assert.equal(accepted, false);
 });
 test('remote pages cannot silently grant native permissions', async () => {

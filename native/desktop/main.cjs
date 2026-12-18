@@ -1,6 +1,6 @@
 const { app, BrowserWindow, Menu, dialog, session } = require('electron');
 const path = require('node:path');
-const APP_URL = 'https://tools.192.168.0.116.sslip.io:8444/';
+const APP_URL = 'https://tools.192.168.0.130.sslip.io:8444/';
 const OFFLINE = 'file://' + path.join(__dirname, 'offline.html').replaceAll('\\', '/');
 let window;
 let failed = false;
@@ -39,7 +39,7 @@ else {
     // Keep normal TLS certificate verification. Install the factory CA using the setup guide.
     app.on('certificate-error', (event, _contents, url, _error, _certificate, callback) => {
       event.preventDefault(); callback(false);
-      if (allowed(url)) dialog.showErrorBox('Factory certificate required', 'Install the Tool Tracker LAN Root CA using http://192.168.0.116:8081/install.html, then restart Mould Tracker.');
+      if (allowed(url)) dialog.showErrorBox('Factory certificate required', 'Install the Tool Tracker LAN Root CA using http://192.168.0.130:8081/install.html, then restart Mould Tracker.');
     });
     load();
     if (app.isPackaged) require(path.join(__dirname, 'updater.cjs')).start(window);
