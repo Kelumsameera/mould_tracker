@@ -1,0 +1,15 @@
+# LAN HTTPS overlay. Enable it on the server with this line in the root .env:
+#   COMPOSE_FILE=compose.yaml:compose.https.yaml
+# and set TLS_HOST, HTTPS_PORT, TLS_DIR, LAN_PUBLIC_DIR (see .env.production.example
+# and deploy/LOCAL-HTTPS.md). Private keys stay in TLS_DIR, outside the checkout.
+services:
+  proxy:
+    ports:
+      - "${HTTPS_PORT:-8444}:8443"
+    environment:
+      TLS_HOST: ${TLS_HOST:?Set TLS_HOST in the root .env}
+      HTTPS_PORT: ${HTTPS_PORT:-8444}
+    volumes:
+      - ./deploy/https/nginx-https.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${TLS_DIR:?Set TLS_DIR in the root .env}:/tls:ro
+      - ${LAN_PUBLIC_DIR:?Set LAN_PUBLIC_DIR in the root .env}:/certificates:ro

@@ -1,7 +1,8 @@
 # Windows server (WSL2 + Docker Engine) and automatic deployment
 
 The app runs on DESKTOP-SM5M2TO (Windows 11, LAN 192.168.0.130) at
-http://192.168.0.130:8081, inside the WSL2 distro `Ubuntu-24.04`, with Docker
+https://tools.192.168.0.130.sslip.io:8444 (HTTP 8081 redirects there; see
+[LOCAL-HTTPS.md](../LOCAL-HTTPS.md)), inside the WSL2 distro `Ubuntu-24.04`, with Docker
 Engine (not Docker Desktop) and the root `compose.yaml`.
 
 ## Layout

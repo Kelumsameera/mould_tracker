@@ -20,7 +20,7 @@
     <button type="button" aria-pressed="false" data-language="si">සිංහල</button>
     <h1 data-en="Download &amp; install Mould Tracker" data-si="Tool Tracker install කරන්න">Download &amp; install Mould Tracker</h1>
     <p data-en="Open from your home screen or desktop in its own app window, without the browser address bar." data-si="Home screen එකෙන් හෝ desktop එකෙන් browser address bar නැති app window එකක විවෘත කරන්න.">Open from your home screen or desktop in its own app window, without the browser address bar.</p>
-    <a class="back-app" href="https://tools.192.168.0.116.sslip.io:8444/login" data-en="Open Mould Tracker" data-si="Mould Tracker විවෘත කරන්න">Open Mould Tracker</a>
+    <a class="back-app" href="https://tools.192.168.0.130.sslip.io:8444/login" data-en="Open Mould Tracker" data-si="Mould Tracker විවෘත කරන්න">Open Mould Tracker</a>
   </header>
   <nav class="page-nav" aria-label="On this page"><a href="#downloads">Downloads</a><a href="#setup">Installation</a><a href="#documentation">Documentation</a><a href="#help">Help</a></nav>
   <main id="main">
@@ -29,7 +29,7 @@
     <p data-en="These apps open Tool Tracker without browser menus or extension controls. Windows 2.3.1 / Android 2.3.0." data-si="මේ apps වල browser menu හෝ extension controls පෙන්වන්නේ නැහැ. Windows 2.3.1 / Android 2.3.0.">These apps open Tool Tracker without browser menus or extension controls. Windows 2.3.1 / Android 2.3.0.</p>
     <a class="open-app" data-download="windows" href="/downloads/Mould-Tracker-2.3.1-win-x64.exe" download data-en="Download Windows installer (.exe)" data-si="Windows installer (.exe) download කරන්න">Download Windows installer (.exe)</a>
     <p class="note" data-en="Windows 10/11, 64-bit. Run the installer and accept the Windows factory certificate prompt. Certificate setup is included. This installer has no publisher code signature." data-si="Windows 10/11, 64-bit. Installer එක run කර Windows certificate prompt එක accept කරන්න. Certificate setup එක installer එකට ඇතුළත්. Publisher code signature එකක් නැත.">Windows 10/11, 64-bit. Run the installer and accept the Windows factory certificate prompt. Certificate setup is included. This installer has no publisher code signature.</p>
-    <a class="open-app" data-download="android" href="/downloads/Mould-Tracker-2.3.0-android.apk" download data-en="Download Android app (.apk)" data-si="Android app (.apk) download කරන්න">Download Android app (.apk)</a>
+    <a class="open-app" data-download="android" href="/downloads/Mould-Tracker-2.3.1-android.apk" download data-en="Download Android app (.apk)" data-si="Android app (.apk) download කරන්න">Download Android app (.apk)</a>
     <p class="note" data-en="Android 8 or later. Open the downloaded APK and allow installation from your browser when Android asks. The factory certificate is already included in this app; no separate certificate setup is needed. Use email/password to sign in." data-si="Android 8 හෝ ඊට අලුත් version සඳහා. APK එක open කර Android ඉල්ලන විට browser එකෙන් install කිරීමට අවසර දෙන්න. මේ app එකට factory certificate ඇතුළත් නිසා වෙනම certificate setup අවශ්‍ය නැහැ. Email/password එකෙන් login වෙන්න.">Android 8 or later. Open the downloaded APK and allow installation from your browser when Android asks. The factory certificate is already included in this app; no separate certificate setup is needed. Use email/password to sign in.</p>
     <p class="note"><a href="/downloads/SHA256SUMS.txt" download>Download SHA-256 checksums</a></p>
 
@@ -51,7 +51,7 @@
     <details name="device">
       <summary>Android</summary>
       <ol>
-        <li><a href="http://192.168.0.116:8081/tool-tracker-root-ca.crt">Download factory certificate (.crt)</a>.</li>
+        <li><a href="http://192.168.0.130:8081/tool-tracker-root-ca.crt">Download factory certificate (.crt)</a>.</li>
         <li>Settings → Security &amp; privacy → More security settings → Encryption &amp; credentials → Install a certificate → CA certificate. Select the downloaded file and confirm. Menu names vary by phone.</li>
         <li>Restart <strong>Chrome</strong> and open Tool Tracker using the button below. The page should open without a certificate warning.</li>
         <li>Choose <strong>Install app</strong> on the login screen. If no prompt appears, use Chrome menu → <strong>Add to Home screen → Install</strong>.</li>
@@ -61,7 +61,7 @@
     <details name="device">
       <summary>iPhone / iPad</summary>
       <ol>
-        <li>Open this page in <strong>Safari</strong>. <a href="http://192.168.0.116:8081/tool-tracker-lan.mobileconfig">Download the factory certificate profile</a> and allow the download.</li>
+        <li>Open this page in <strong>Safari</strong>. <a href="http://192.168.0.130:8081/tool-tracker-lan.mobileconfig">Download the factory certificate profile</a> and allow the download.</li>
         <li>Settings → General → VPN &amp; Device Management → install <strong>Tool Tracker LAN HTTPS</strong>.</li>
         <li>Settings → General → About → Certificate Trust Settings → enable full trust for <strong>Tool Tracker LAN Root CA</strong>.</li>
         <li>Open Tool Tracker below in Safari. Tap <strong>Share → Add to Home Screen</strong>. Keep <strong>Open as Web App</strong> on if shown, then tap <strong>Add</strong>.</li>
@@ -71,7 +71,7 @@
     <details name="device">
       <summary>Windows</summary>
       <ol>
-        <li><a href="http://192.168.0.116:8081/tool-tracker-root-ca.cer">Download factory certificate (.cer)</a> and double-click it.</li>
+        <li><a href="http://192.168.0.130:8081/tool-tracker-root-ca.cer">Download factory certificate (.cer)</a> and double-click it.</li>
         <li>Install Certificate → Current User → Place all certificates in the following store → <strong>Trusted Root Certification Authorities</strong> → Finish. Confirm <strong>Tool Tracker LAN Root CA</strong>.</li>
         <li>Close and reopen <strong>Chrome or Edge</strong>. Open Tool Tracker below and choose <strong>Install app</strong> on the login screen.</li>
         <li>If no prompt appears: in Edge, use menu → Apps → Install this site as an app; in Chrome, use menu → Cast, save, and share → Install page as app. Menu wording can vary.</li>
@@ -81,14 +81,14 @@
     <details name="device">
       <summary>Mac</summary>
       <ol>
-        <li><a href="http://192.168.0.116:8081/tool-tracker-root-ca.crt">Download factory certificate (.crt)</a>. Open it in <strong>Keychain Access</strong> and add it to the login keychain.</li>
+        <li><a href="http://192.168.0.130:8081/tool-tracker-root-ca.crt">Download factory certificate (.crt)</a>. Open it in <strong>Keychain Access</strong> and add it to the login keychain.</li>
         <li>Open <strong>Tool Tracker LAN Root CA</strong> in Keychain Access → Trust → When using this certificate → Always Trust. Confirm your Mac credentials.</li>
         <li>Restart your browser. In <strong>Safari on macOS Sonoma or later</strong>, open Tool Tracker below → File → Add to Dock → Add.</li>
         <li>Alternatively, open in <strong>Chrome</strong> and choose <strong>Install app</strong>. Launch Tool Tracker from the Dock or app launcher.</li>
       </ol>
     </details>
     <h2 class="step" data-en="2. Open and install" data-si="2. App එක විවෘත කර install කරන්න">2. Open and install</h2>
-    <a class="open-app" href="https://tools.192.168.0.116.sslip.io:8444/" data-en="Open Tool Tracker" data-si="Tool Tracker විවෘත කරන්න">Open Tool Tracker</a>
+    <a class="open-app" href="https://tools.192.168.0.130.sslip.io:8444/" data-en="Open Tool Tracker" data-si="Tool Tracker විවෘත කරන්න">Open Tool Tracker</a>
     <p class="note" data-en="Already installed? Open the Tool Tracker icon on your device. This link opens the website; installing adds the separate app window." data-si="දැනටමත් install කරලාද? Device එකේ Tool Tracker icon එකෙන් විවෘත කරන්න. මේ link එක website එක විවෘත කරනවා; install කළ පසු වෙනම app window එක ලැබෙනවා.">Already installed? Open the Tool Tracker icon on your device. This link opens the website; installing adds the separate app window.</p>
 
     <section id="documentation" aria-labelledby="docs-heading">
@@ -119,9 +119,9 @@
     </section>
     <footer>
       <p data-en="Share this setup page with other factory users:" data-si="අනිත් factory users සමඟ මේ setup link එක බෙදාගන්න:">Share this setup page with other factory users:</p>
-      <a href="http://192.168.0.116:8081/install.html">http://192.168.0.116:8081/install.html</a>
+      <a href="http://192.168.0.130:8081/install.html">http://192.168.0.130:8081/install.html</a>
       <p class="note" data-en="Sign in with your assigned account after installation. Updates arrive from the factory server when you reopen the app. Devices and browsers must support installed web apps; a browser shortcut alone may still open a browser tab." data-si="Install කළ පසු ඔබට ලබාදුන් account එකෙන් login වෙන්න. App එක නැවත විවෘත කරන විට factory server එකෙන් updates ලැබෙනවා. Installed web apps සඳහා device/browser සහාය අවශ්‍යයි; සාමාන්‍ය shortcut එකක් browser tab එකක විවෘත විය හැකියි.">Sign in with your assigned account after installation. Updates arrive from the factory server when you reopen the app. Devices and browsers must support installed web apps; a browser shortcut alone may still open a browser tab.</p>
-      <details><summary>Certificate fingerprint</summary><p class="note">Tool Tracker LAN Root CA · SHA-256</p><code>19:9D:E9:3B:5F:2E:CF:FC:5F:7B:24:83:49:07:55:3C:C8:3E:9B:64:19:87:74:6A:FB:41:4A:F6:D5:F7:52:A7</code></details>
+      <details><summary>Certificate fingerprint</summary><p class="note">Tool Tracker LAN Root CA 2026 · SHA-256</p><code>8F:98:BB:AD:BE:6B:7C:78:39:A2:F2:6C:9D:51:B2:E7:DE:E8:28:3F:07:F3:EF:0C:BD:26:E2:34:9B:EC:59:C4</code></details>
       <p class="note">Installation reference: <a href="https://support.google.com/chrome/answer/9658361">Chrome</a> · <a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios">iPhone</a> · <a href="https://support.apple.com/104996">Mac</a></p>
     </footer>
   </main>

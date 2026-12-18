@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lk.factory.tooltracker" android:versionCode="20300" android:versionName="2.3.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lk.factory.tooltracker" android:versionCode="20301" android:versionName="2.3.1">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

@@ -2,9 +2,12 @@
 # Installed apps see the new version on their next update check. Bump the versions in
 # native/desktop/package.json and native/android/AndroidManifest.xml (versionCode too) first.
 param(
-  [string]$Server = 'flexi@192.168.0.116',
-  [string]$Key = "$env:USERPROFILE\.ssh\tool-tracker-deploy",
-  [string]$RemoteDir = '~/apps/tool-tracker/deploy/lan-certificates/downloads',
+  # Windows server: files go over SSH to $Staging, then into the WSL folder nginx serves.
+  [string]$Server = 'Admin@192.168.0.130',
+  [string]$Key = "$env:USERPROFILE\.ssh\tt-winserver",
+  [string]$Staging = 'C:/tt-install/publish',
+  [string]$Distro = 'Ubuntu-24.04',
+  [string]$RemoteDir = '/opt/tool-tracker/lan-certificates/downloads',
   [switch]$SkipWindows,
   [switch]$SkipAndroid
 )
@@ -35,10 +38,30 @@ if (-not $SkipAndroid) {
   $upload += $apk, $feedFile
 }
 
+ssh -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $Server "New-Item -ItemType Directory -Force '$Staging' | Out-Null"
+if ($LASTEXITCODE) { throw 'Could not create the staging folder' }
 foreach ($file in $upload) {
   Write-Host "Uploading $(Split-Path $file -Leaf)"
-  scp -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $file "${Server}:$RemoteDir/"
+  scp -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $file "${Server}:$Staging/"
   if ($LASTEXITCODE) { throw "Upload failed: $file" }
 }
-ssh -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $Server "cd $RemoteDir && sha256sum *.apk *.exe > SHA256SUMS.txt && ls -l"
+# Move installers/APKs before their feeds so clients never see a feed pointing at a missing file.
+$wslStaging = '/mnt/' + $Staging.Substring(0,1).ToLower() + $Staging.Substring(2)
+$script = @"
+set -e
+mkdir -p '$RemoteDir'
+cd '$wslStaging'
+for f in *.apk *.exe *.json; do if [ -e "`$f" ]; then install -m 644 "`$f" '$RemoteDir/'; fi; done
+rm -f '$wslStaging'/*
+cd '$RemoteDir'
+sha256sum *.apk *.exe 2>/dev/null > SHA256SUMS.txt || true
+ls -l
+"@
+$scriptFile = Join-Path $env:TEMP 'tt-publish.sh'
+[IO.File]::WriteAllText($scriptFile, $script.Replace("`r`n", "`n"))
+scp -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $scriptFile "${Server}:$Staging/../tt-publish.sh"
+if ($LASTEXITCODE) { throw 'Upload failed: publish script' }
+$wslScript = (Split-Path $wslStaging -Parent).Replace('\','/') + '/tt-publish.sh'
+ssh -i $Key -o IdentitiesOnly=yes -o BatchMode=yes $Server "wsl.exe -d $Distro -u root -- bash $wslScript; `$c=`$LASTEXITCODE; Remove-Item '$Staging/../tt-publish.sh' -EA 0; exit `$c"
+if ($LASTEXITCODE) { throw 'Publishing on the server failed' }
 Write-Host 'Published. Installed apps will offer the update on their next check.'

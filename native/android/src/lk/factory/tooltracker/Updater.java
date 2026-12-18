@@ -21,7 +21,7 @@ import org.json.JSONObject;
 /** Checks the LAN download folder for a newer APK and installs it through the system installer. */
 final class Updater {
   static final String ACTION_STATUS = "lk.factory.tooltracker.INSTALL_STATUS";
-  private static final String FEED = "https://tools.192.168.0.116.sslip.io:8444/downloads/";
+  private static final String FEED = "https://tools.192.168.0.130.sslip.io:8444/downloads/";
   private final Activity activity;
   private boolean busy;
 

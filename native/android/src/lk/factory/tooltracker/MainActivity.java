@@ -19,7 +19,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public class MainActivity extends Activity {
-  private static final String URL = "https://tools.192.168.0.116.sslip.io:8444/";
+  private static final String URL = "https://tools.192.168.0.130.sslip.io:8444/";
   private WebView web;
   private LinearLayout message;
   private TextView status;
@@ -55,7 +55,7 @@ public class MainActivity extends Activity {
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
         Uri uri = request.getUrl();
-        return !("https".equals(uri.getScheme()) && "tools.192.168.0.116.sslip.io".equals(uri.getHost()) && uri.getPort() == 8444);
+        return !("https".equals(uri.getScheme()) && "tools.192.168.0.130.sslip.io".equals(uri.getHost()) && uri.getPort() == 8444);
       }
       @Override public void onPageFinished(WebView view, String url) {
         CookieManager.getInstance().flush();

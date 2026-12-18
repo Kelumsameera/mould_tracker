@@ -1,25 +1,29 @@
 # Tool Tracker: LAN HTTPS and biometric login
 
-App: **[Tool Tracker](https://tools.192.168.0.116.sslip.io:8444)**
+> 2026-12-18: moved to the Windows server 192.168.0.130 with a **new CA** (the old
+> NUC CA key was lost with the NUC). Every device must install the new CA once, and
+> passkeys must be enrolled again for the new hostname. Android app 2.3.1+ embeds it.
 
-Connect each device to the same LAN as the NUC. The hostname resolves to the
-private address 192.168.0.116 using [sslip.io DNS](https://nip.io/); it does not
+App: **[Tool Tracker](https://tools.192.168.0.130.sslip.io:8444)**
+
+Connect each device to the same LAN as the server (DESKTOP-SM5M2TO). The hostname resolves to the
+private address 192.168.0.130 using [sslip.io DNS](https://nip.io/); it does not
 make the app publicly accessible. DNS access is needed to resolve this name.
-Keep the NUC at 192.168.0.116. If that address changes, the hostname, certificate,
+Keep the server at 192.168.0.130. If that address changes, the hostname, certificate,
 and passkey configuration need updating; previously enrolled passkeys remain
 bound to their original hostname.
 
-Install the **Tool Tracker LAN Root CA** on every device before using the HTTPS
+Install the **Tool Tracker LAN Root CA 2026** on every device before using the HTTPS
 app. Download only the public certificate/profile below; private keys stay on
-the NUC. Certificate SHA-256 fingerprint:
+the server. Certificate SHA-256 fingerprint:
 
 ```text
-19:9D:E9:3B:5F:2E:CF:FC:5F:7B:24:83:49:07:55:3C:C8:3E:9B:64:19:87:74:6A:FB:41:4A:F6:D5:F7:52:A7
+8F:98:BB:AD:BE:6B:7C:78:39:A2:F2:6C:9D:51:B2:E7:DE:E8:28:3F:07:F3:EF:0C:BD:26:E2:34:9B:EC:59:C4
 ```
 
 ## Windows
 
-Download [the certificate](http://192.168.0.116:8081/tool-tracker-root-ca.cer).
+Download [the certificate](http://192.168.0.130:8081/tool-tracker-root-ca.cer).
 Double-click it, choose **Install Certificate → Current User → Place all
 certificates in the following store → Trusted Root Certification Authorities**,
 then Finish. Approve the Windows security confirmation for **Tool Tracker LAN
@@ -36,7 +40,7 @@ Windows accounts or PCs. [Microsoft certificate import documentation](https://le
 
 ## Android
 
-Download [the CA certificate](http://192.168.0.116:8081/tool-tracker-root-ca.crt).
+Download [the CA certificate](http://192.168.0.130:8081/tool-tracker-root-ca.crt).
 In Settings, open **Security & privacy → More security settings → Encryption &
 credentials → Install a certificate → CA certificate**, and select the file.
 Confirm using the device PIN when prompted. Menu names vary by manufacturer.
@@ -45,7 +49,7 @@ Restart Chrome and open the HTTPS app.
 
 ## iPhone / iPad
 
-Open [the installation profile](http://192.168.0.116:8081/tool-tracker-lan.mobileconfig)
+Open [the installation profile](http://192.168.0.130:8081/tool-tracker-lan.mobileconfig)
 in Safari and allow the download. In **Settings → General → VPN & Device
 Management**, install **Tool Tracker LAN HTTPS**.
 
@@ -75,12 +79,12 @@ Windows currently has no publisher signature; the Android APK uses the local
 release signing key. Apple native files are not released until Mac/Xcode and
 the owner's Apple signing/distribution setup are available.
 
-Share **http://192.168.0.116:8081/install.html** with factory users. This public
+Share **http://192.168.0.130:8081/install.html** with factory users. This public
 setup page opens before certificate trust is configured and includes certificate
 downloads and app installation steps for Android, iPhone/iPad, Windows and Mac.
 It is also available at `/install.html` on the HTTPS app. To update the HTTP copy,
 copy `frontend/public/install.html` to `deploy/lan-certificates/install.html` on
-the NUC; the existing Nginx certificate-directory mount serves it. Validate and
+the server; the existing Nginx certificate-directory mount serves it. Validate and
 reload the Nginx configuration after adding the `/install.html` location.
 
 After trusting the certificate, open the HTTPS app and choose **Install app**
@@ -95,30 +99,37 @@ connection. It does not queue tool changes offline.
 
 ## Server administration
 
-Coolify service: **Mould Tracker → production → Tool Tracker**.
-HTTP port 8081 redirects to HTTPS, except for the public certificate downloads.
-HTTPS port 8444 routes through the service's Nginx container.
-
-Backend settings:
+Compose overlay `compose.https.yaml` adds HTTPS port 8444 to the proxy, rendered from
+`deploy/https/nginx-https.conf.template`. HTTP port 8081 redirects to HTTPS, except
+`/install.html`, the certificate downloads, `/downloads/` and `/api/health`.
+Enabled in the server's root `.env` (`/opt/tool-tracker/app/.env`):
 
 ```dotenv
-WEBAUTHN_ORIGIN=https://tools.192.168.0.116.sslip.io:8444
-WEBAUTHN_RP_ID=tools.192.168.0.116.sslip.io
-CORS_ORIGIN=https://tools.192.168.0.116.sslip.io:8444
+COMPOSE_FILE=compose.yaml:compose.https.yaml
+TLS_HOST=tools.192.168.0.130.sslip.io
+HTTPS_PORT=8444
+TLS_DIR=/opt/tool-tracker/tls
+LAN_PUBLIC_DIR=/opt/tool-tracker/lan-certificates
+APP_ORIGIN=https://tools.192.168.0.130.sslip.io:8444
+WEBAUTHN_ORIGIN=https://tools.192.168.0.130.sslip.io:8444
+WEBAUTHN_RP_ID=tools.192.168.0.130.sslip.io
 COOKIE_SECURE=true
 ```
 
-Nginx config: `/home/flexi/apps/tool-tracker/deploy/nginx-lan-https.conf`.
-Public certificates: `/home/flexi/apps/tool-tracker/deploy/lan-certificates`.
-CA and server private keys: `/data/coolify/certs/tool-tracker`, readable only by
-root. Only the server certificate/key are mounted into Nginx, read-only.
-The server certificate is valid for one year; renew it using the existing CA
-before expiry and redeploy the proxy. Retain the same hostname and CA to keep
-existing device trust and passkeys working.
+CA private key: `/opt/tool-tracker/ca` (root only, never copy it off the server; back
+it up securely). Server certificate/key: `/opt/tool-tracker/tls`, mounted read-only.
+Public files, `install.html` and `downloads/`: `/opt/tool-tracker/lan-certificates`.
+Windows firewall rule `TT-App-8444` and Hyper-V rule `TT-App-8444-HV` allow port 8444.
+
+Certificates are made by `deploy/https/make-lan-certs.sh <hostname> <ip>` (as root in
+the WSL distro). It reuses the existing CA, so re-running it before the server
+certificate expires (825 days; current one ends 2029-03-22) keeps device trust and
+passkeys. Then `docker compose restart proxy`. To update the HTTP setup page, copy
+`frontend/public/install.html` to `/opt/tool-tracker/lan-certificates/install.html`.
 
 ## Combined Windows setup (2.3.1+)
 
-Open `http://192.168.0.116:8081/` on the factory network to reach the
+Open `http://192.168.0.130:8081/` on the factory network to reach the
 installation page using the LAN IP, before browser certificate trust is configured.
 Windows 2.3.1 includes the public factory CA in its installer. Accept the Windows
 certificate prompt during setup. Android already embeds this CA in the APK.

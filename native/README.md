@@ -1,6 +1,9 @@
 # Native Mould Tracker packages
 
-All shells open `https://tools.192.168.0.116.sslip.io:8444/`. They need the
+The Android app (2.3.1+) opens `https://tools.192.168.0.130.sslip.io:8444/`.
+The Windows and Apple shells still point at the old NUC address
+(`tools.192.168.0.116.sslip.io`) and its old CA until they are rebuilt for the new server.
+All shells need the
 factory LAN and the existing server. They do not bundle or expose the database,
 server secrets or admin credentials. Web UI updates arrive from the server
 automatically whenever `main` is deployed.
@@ -8,17 +11,20 @@ automatically whenever `main` is deployed.
 ## In-app shell updates (2.3.0+)
 
 The Windows and Android apps check
-`https://tools.192.168.0.116.sslip.io:8444/downloads/windows-latest.json` /
+`https://tools.192.168.0.130.sslip.io:8444/downloads/windows-latest.json` /
 `android-latest.json`. When the feed has a higher version they offer
 **Update**, download the file, verify its SHA-256 and install it. Windows
 installs silently and reopens; Android shows the system install screen once
 (the first time, the user must allow Mould Tracker to install apps). Apps
-installed before 2.3.0 have no updater: install 2.3.0 manually once.
+installed before 2.3.0 have no updater. Android 2.3.0 and older point at the old NUC
+address, so install Android 2.3.1 manually once (it is signed with the same key, so it
+updates in place).
 
 To release a shell update: raise `version` in `desktop/package.json` and
 `versionName` + `versionCode` in `android/AndroidManifest.xml`, then run
 `powershell -File native/publish-native.ps1` (flags `-SkipWindows` /
-`-SkipAndroid`). It builds, uploads the installer/APK first and the feed
+`-SkipAndroid`). It uploads over SSH (`~/.ssh/tt-winserver`) to the Windows
+server and moves the files into `/opt/tool-tracker/lan-certificates/downloads` in WSL. It builds, uploads the installer/APK first and the feed
 last, and refreshes `SHA256SUMS.txt`. Builds stay on this PC because the
 Android signing key must never leave it.
 

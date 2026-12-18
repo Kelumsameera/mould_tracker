@@ -2,7 +2,7 @@
 <network-security-config>
   <base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="system" /></trust-anchors></base-config>
   <domain-config cleartextTrafficPermitted="false">
-    <domain includeSubdomains="false">tools.192.168.0.116.sslip.io</domain>
+    <domain includeSubdomains="false">tools.192.168.0.130.sslip.io</domain>
     <trust-anchors><certificates src="@raw/factory_ca" /></trust-anchors>
   </domain-config>
 </network-security-config>
