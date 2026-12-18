@@ -74,7 +74,7 @@ const EXPECTED = {
   "racks POST /": SA, "racks PATCH /:id": SA, "racks DELETE /:id": SA,
   "audit GET /": SA,
   "machines GET /": ALL, "machines POST /": ADMINS, "machines PATCH /:id": ADMINS,
-  "users PATCH /roles/:role/access": ["system_admin"], "users GET /access": ["system_admin"], "users PATCH /:id/access": ["system_admin"],
+  "users PATCH /roles/:role/access": ["system_admin", "super_admin"], "users GET /access": ["system_admin", "super_admin"], "users PATCH /:id/access": ["system_admin", "super_admin"],
   "users GET /": ADMINS, "users POST /": ADMINS, "users PATCH /:id": ADMINS, "users DELETE /:id": ADMINS,
   // Work log: production supervisors view only; the report and export are for Admins.
   "moulds GET /:id/worklogs": ALL,

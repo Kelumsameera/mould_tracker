@@ -8,7 +8,7 @@ Read README.md first (roles, permission keys, workflow rules, env vars). Key poi
   (`frontend/src/utils/permissions.ts` mirrors `canMove`, the Isolation route rule and `ASSIGNABLE_ROLES`).
 - Non-machine moves always go through the Isolation Area; mounting on a machine is direct.
 - Permission checks use the canonical keys (`mould.edit`, `move.isolation`, `cavity.manage`, …). Old keys in
-  stored data are translated by `upgradePermissions`. `access.manage` is System Administrator only.
+  stored data are translated by `upgradePermissions`. `access.manage` is never grantable: System Administrator, plus Super Admin scoped to the roles it may assign and the permissions it holds (`ACCESS_DELEGATES`, `canManageAccessFor`, `delegablePermissions`).
 - Every user-visible string needs EN and SI in `frontend/src/utils/i18n.ts`. Wording: "Mould Room / Mould කාමරය",
   "Isolation Area / Isolation කලාපය".
 - Confirm popups (`useConfirm`) before moves, deletes, removing pictures, access/role changes and cavity saves.

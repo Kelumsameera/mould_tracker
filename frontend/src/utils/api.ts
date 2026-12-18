@@ -203,7 +203,7 @@ export const api = {
 
   audit: (f: { entityType?: string; category?: string; page?: number; limit?: number }) => request<{ total: number; entries: AuditEntry[] }>(`/audit${qs(f)}`),
 
-  userAccess: () => request<{ users: UserAccess[]; roles: RoleAccess[]; permissions: Permission[] }>("/users/access"),
+  userAccess: () => request<{ users: UserAccess[]; roles: RoleAccess[]; permissions: Permission[]; delegable?: Permission[] }>("/users/access"),
   updateRoleAccess: (role: Role, body: { permissions: Permission[] | null; version?: number; reason: string }) => request<{ role: RoleAccess }>(`/users/roles/${role}/access`, "PATCH", body),
   updateUserAccess: (id: string, body: { grant: Permission[]; deny: Permission[]; expiresAt: string | null; reason: string }) => request<{ user: UserAccess }>(`/users/${id}/access`, "PATCH", body),
   users: () => request<{ users: User[] }>("/users"),

@@ -47,7 +47,8 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-export const SYSTEM_ADMIN_ONLY = new Set<string>(["access.manage", "config.manage"]);
+// access.manage is also sent to Super Admins (ACCESS_DELEGATES, scoped by the server), so only config.manage is checked here.
+export const SYSTEM_ADMIN_ONLY = new Set<string>(["config.manage"]);
 export const can = (user: User | null | undefined, permission: Permission) =>
   Boolean(user?.permissions?.includes(permission) && (!SYSTEM_ADMIN_ONLY.has(permission) || user.role === "system_admin"));
 export const canAny = (user: User | null | undefined, ...permissions: Permission[]) => permissions.some((p) => can(user, p));

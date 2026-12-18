@@ -91,7 +91,7 @@ The server checks the effective list on every request; `/api/auth/me` returns it
 | `cavity.manage` | Run with blocked cavities / restore |
 | `rack.view` / `rack.manage` | Racks |
 | `users.manage` | Users (limited by `ASSIGNABLE_ROLES`) |
-| `access.manage` | Access Control (System Administrator only, never grantable) |
+| `access.manage` | Access Control: System Administrator (everyone) and Super Admin (only roles/users it may assign, only permissions it holds); never grantable |
 | `import.run` / `audit.view` / `export.run` / `settings.manage` | Import, audit log, exports, settings |
 
 **Access Control** (`/access`): System Administrators edit the role matrix (Roles tab) and per-user

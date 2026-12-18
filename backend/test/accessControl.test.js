@@ -59,9 +59,12 @@ test("overrides are ignored after they expire", () => {
   assert.equal(can(temp(yesterday()), "move.mouldroom"), true);
 });
 
-test("access.manage is System Administrator only and never grantable; Out of Service stays Super Admin only", () => {
-  assert.equal(can({ role: "super_admin", permissionOverrides: { grant: ["access.manage"], deny: [] } }, "access.manage"), false);
+test("access.manage: System Administrator and Super Admin (delegate) only, never grantable; Out of Service stays Super Admin only", () => {
+  assert.equal(can({ role: "super_admin" }, "access.manage"), true);
+  assert.equal(effectivePermissions({ role: "super_admin" }).includes("access.manage"), true, "sent to the UI");
+  assert.equal(can({ role: "super_admin", active: false }, "access.manage"), false);
   assert.equal(can({ role: "admin", rolePermissionOverrides: ["access.manage"] }, "access.manage"), false);
+  assert.equal(can({ role: "admin", permissionOverrides: { grant: ["access.manage"], deny: [] } }, "access.manage"), false);
   assert.equal(can({ role: "admin", permissionOverrides: { grant: ["move.outOfService"], deny: [] } }, "move.outOfService"), false);
   assert.equal(userAccessSchema.safeParse({ grant: ["access.manage"], reason: "test" }).success, false);
   assert.equal(roleAccessSchema.safeParse({ permissions: ["access.manage"], reason: "test" }).success, false);
@@ -140,11 +143,25 @@ test("the last System Administrator cannot be demoted, disabled or deleted", asy
   await updateUser({ user: actor, params: { id: "x" }, body: { active: false } }, res); // another one exists: allowed
 });
 
-test("super admin and admin cannot edit access (controller and route)", async () => {
-  for (const role of ["super_admin", "admin"]) {
-    await assert.rejects(updateRoleAccess({ user: { role }, params: { role: "admin" }, body: { permissions: [], reason: "x" } }, {}), (e) => e.status === 403);
-    await assert.rejects(updateUserAccess({ user: { role }, params: { id: "x" }, body: { grant: [], deny: [], reason: "x" } }, {}), (e) => e.status === 403);
-  }
+test("admin cannot edit access; Super Admin only for roles it may assign and only with permissions it holds", async () => {
+  const role = "admin";
+  await assert.rejects(updateRoleAccess({ user: { role }, params: { role: "admin" }, body: { permissions: [], reason: "x" } }, {}), (e) => e.status === 403);
+  await assert.rejects(updateUserAccess({ user: { role }, params: { id: "x" }, body: { grant: [], deny: [], reason: "x" } }, {}), (e) => e.status === 403);
+  const sa = { _id: oid(), role: "super_admin" };
+  const code = (c) => (e) => e.status === 403 && e.details?.code === c;
+  await assert.rejects(updateRoleAccess({ user: sa, params: { role: "super_admin" }, body: { permissions: [], reason: "x" } }, {}), code("ROLE_NOT_MANAGED"));
+  await assert.rejects(updateRoleAccess({ user: sa, params: { role: "admin" }, body: { permissions: [...roleDefaults("admin"), "settings.manage"], reason: "x" } }, {}), code("NOT_DELEGABLE"));
+  const target = (r) => ({ _id: oid(), role: r, active: true, deletedAt: null, permissionOverrides: null, markModified() {}, toObject() { return { ...this }; }, async save() { return this; } });
+  mock.method(User, "findById", async () => target("super_admin"));
+  await assert.rejects(updateUserAccess({ user: sa, params: { id: "x" }, body: { grant: [], deny: ["mould.view"], reason: "x" } }, {}), code("USER_NOT_MANAGED"));
+  mock.method(User, "findById", async () => target("mould_maker"));
+  await assert.rejects(updateUserAccess({ user: sa, params: { id: "x" }, body: { grant: ["settings.manage"], deny: [], reason: "x" } }, {}), code("NOT_DELEGABLE"));
+  let sent;
+  await updateUserAccess({ user: sa, params: { id: "x" }, body: { grant: ["rack.manage"], deny: [], reason: "cover" } }, { json: (b) => (sent = b) });
+  assert.equal(sent.user.effectivePermissions.includes("rack.manage"), true);
+  sent = null;
+  await updateRoleAccess({ user: sa, params: { role: "executive" }, body: { permissions: [...roleDefaults("executive"), "rack.manage"], reason: "x" } }, { json: (b) => (sent = b) });
+  assert.equal(sent.role.permissions.includes("rack.manage"), true);
 });
 
 test("access API: matrix and user overrides take effect on the next request, are audited and invalidate the cache", async () => {
@@ -169,9 +186,9 @@ test("access API: matrix and user overrides take effect on the next request, are
   const send = (path, body, actor = 0) => fetch(`${base}${path}`, { method: "PATCH", headers: { cookie: cookie(actor), "content-type": "application/json" }, body: JSON.stringify(body) });
   const get = (path, actor = 1) => fetch(`${base}${path}`, { headers: { cookie: cookie(actor) } });
   try {
-    // Super Admin cannot change the matrix or overrides.
-    assert.equal((await send("/users/roles/production_supervisor/access", { permissions: ["rack.manage"], reason: "try" }, 2)).status, 403);
-    assert.equal((await send(`/users/${people[1]._id}/access`, { grant: ["rack.manage"], reason: "try" }, 2)).status, 403);
+    // Super Admin cannot hand out permissions it does not hold itself.
+    assert.equal((await send("/users/roles/production_supervisor/access", { permissions: ["settings.manage"], reason: "try" }, 2)).status, 403);
+    assert.equal((await send(`/users/${people[1]._id}/access`, { grant: ["settings.manage"], reason: "try" }, 2)).status, 403);
     // A reason is required.
     assert.equal((await send("/users/roles/production_supervisor/access", { permissions: ["rack.manage"] })).status, 400);
 

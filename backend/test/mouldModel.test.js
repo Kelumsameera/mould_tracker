@@ -50,7 +50,7 @@ const TABLE = {
   "worklog.view":        [1, 1, 1, 1, 1, 1],
   "worklog.report":      [1, 1, 0, 0, 0, 1],
   "problem.report":      [1, 1, 1, 1, 1, 0],
-  "access.manage":       [0, 0, 0, 0, 0, 0]
+  "access.manage":       [1, 0, 0, 0, 0, 0]
 };
 
 test("permission map matches the role table for one user per role", () => {

@@ -15,7 +15,8 @@ import { locationName } from "@/utils/i18n";
 import type { Location } from "@/utils/types";
 import type { RoleAccess, UserAccess } from "@/utils/types";
 
-// Access Control (System Administrator). Everyone else sees a read-only list of their own effective permissions.
+// Access Control (System Administrator; Super Admin for the roles they may assign, adding only permissions they
+// hold). Everyone else sees a read-only list of their own effective permissions.
 const input =
   "min-h-12 p-3 rounded-sm border-[1.5px] border-solid border-line [font-size:16px] bg-surface-2 text-ink focus:outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(245,184,0,.35)] w-full";
 const btn = "tracking-[.1px] disabled:opacity-50 disabled:cursor-default [@media(hover:hover)]:enabled:hover:brightness-96";
@@ -38,6 +39,7 @@ export default function AccessPage() {
   const [roles, setRoles] = useState<RoleAccess[]>([]);
   const [users, setUsers] = useState<UserAccess[]>([]);
   const [catalog, setCatalog] = useState<Permission[]>([]);
+  const [delegable, setDelegable] = useState<Permission[]>([]);
   const [roleDrafts, setRoleDrafts] = useState<Record<string, Permission[]>>({});
   const [selectedId, setSelectedId] = useState("");
   const [userDraft, setUserDraft] = useState<UserDraft>({ grant: [], deny: [], expiresAt: "" });
@@ -56,6 +58,7 @@ export default function AccessPage() {
       setRoles(response.roles);
       setUsers(response.users);
       setCatalog(response.permissions);
+      setDelegable(response.delegable ?? response.permissions);
       setRoleDrafts(Object.fromEntries(response.roles.map((r) => [r.role, r.permissions])));
     } catch (err) {
       setError(errorText(err, translations));
@@ -216,7 +219,7 @@ export default function AccessPage() {
                     <td className="p-2 sticky left-0 bg-surface font-semibold">{permLabel(p)}</td>
                     {roleList.map((r) => {
                       const draft = roleDrafts[r.role] ?? [];
-                      const locked = p === "move.outOfService" && r.role !== "super_admin";
+                      const locked = (p === "move.outOfService" && r.role !== "super_admin") || (!delegable.includes(p) && !r.permissions.includes(p));
                       return (
                         <td key={r.role} className="p-2 text-center">
                           <input
@@ -294,7 +297,9 @@ export default function AccessPage() {
               <div className="grid gap-2 sm:grid-cols-2">
                 {catalog.map((p) => {
                   const state = stateOf(p);
-                  const locked = p === "move.outOfService" && selected.role !== "super_admin";
+                  const locked =
+                    (p === "move.outOfService" && selected.role !== "super_admin") ||
+                    (!delegable.includes(p) && !selected.rolePermissions.includes(p) && !(selected.permissionOverrides?.grant ?? []).includes(p));
                   return (
                     <button
                       key={p}

@@ -180,7 +180,7 @@ test("custom role Quality Inspector and the new move permission work once publis
   assert.equal(userAccessSchema.safeParse({ grant: ["move.calibration_room"], reason: "cover" }).success, true);
 });
 
-test("config.manage and access.manage stay System Administrator only and are never grantable", () => {
+test("config.manage stays System Administrator only and is never grantable", () => {
   assert.equal(can(sys, "config.manage"), true);
   for (const role of ["super_admin", "admin", "executive"]) assert.equal(can({ role, permissionOverrides: { grant: ["config.manage"], deny: [] } }, "config.manage"), false);
   assert.equal(grantablePermissions().includes("config.manage"), false);

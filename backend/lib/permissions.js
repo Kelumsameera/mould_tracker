@@ -41,7 +41,7 @@ export const PERMISSIONS = {
   "rack.view": ALL_BUT_SYS,
   "rack.manage": SA,
   "users.manage": ADMINS,            // limited by ASSIGNABLE_ROLES
-  "access.manage": [],               // system_admin only; never grantable
+  "access.manage": [],               // never grantable: System Administrator + ACCESS_DELEGATES (scoped)
   "import.run": SA,
   "audit.view": SA,
   "export.run": [...SA, "executive"],
@@ -85,6 +85,12 @@ export const ASSIGNABLE_ROLES = {
   super_admin: ["admin", "production_supervisor", "mould_technician", "mould_maker", "executive"],
   admin: ["production_supervisor", "mould_technician", "mould_maker", "executive"]
 };
+
+// Roles that may change access (role matrix, user grants/denies) too, but only for the roles they may assign
+// (canManageAccessFor) and only with permissions they hold themselves (delegablePermissions). They can never
+// hand out access.manage itself. The System Administrator always may, for everyone.
+export const ACCESS_DELEGATES = ["super_admin"];
+const isAccessDelegate = (user) => ACCESS_DELEGATES.includes(resolveRole(user?.role)) && user?.active !== false && !user?.deletedAt;
 
 // Seed for the configurable roles (workflow config): built-in roles keep their keys and cannot be deleted.
 const ROLE_LABELS = {
@@ -143,18 +149,30 @@ export function effectivePermissions(user, now = new Date()) {
   if (isSystemAdmin(user)) return allPermissionKeys();
   const base = rolePermissionsFor(user);
   const o = normalizeOverrides(user.permissionOverrides, base);
-  if (!overridesActive(o, now)) return base;
+  if (!overridesActive(o, now)) return withDelegation(user, base);
   const set = new Set([...base, ...o.grant]);
   for (const p of o.deny) set.delete(p);
-  return allPermissionKeys().filter((p) => set.has(p) && allowedForRole(p, user.role));
+  return withDelegation(user, allPermissionKeys().filter((p) => set.has(p) && allowedForRole(p, user.role)));
 }
+const withDelegation = (user, list) => (isAccessDelegate(user) ? [...list, "access.manage"] : list);
 
 export function can(user, permission) {
   if (!isKnownPermission(permission)) throw new Error(`Unknown permission: ${permission}`);
   if (!user) return false;
   if (isSystemAdmin(user)) return true;
+  if (permission === "access.manage") return isAccessDelegate(user);
   if (SYSADMIN_ONLY.has(permission)) return false;
   return effectivePermissions(user).includes(permission);
+}
+
+// Access Control scope: whose role matrix / user access the actor may change.
+export const canManageAccessFor = (actor, role) => can(actor, "access.manage") && (isSystemAdmin(actor) || canAssignRole(actor, role));
+// Permissions the actor may add to a role or user: everything grantable (System Administrator), else what they hold.
+export function delegablePermissions(actor) {
+  const grantable = grantablePermissions();
+  if (isSystemAdmin(actor)) return grantable;
+  const own = effectivePermissions(actor);
+  return grantable.filter((p) => own.includes(p));
 }
 
 export const permissionsFor = (user) => effectivePermissions(user);
