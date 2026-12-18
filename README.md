@@ -4,6 +4,34 @@ Tracks where every injection mould and extrusion die is (machine, Production Flo
 Mould Room rack, Tool Room, Workshop, Out of Service), what state it is in, and who did what.
 Next.js frontend + Express/MongoDB backend, installable as a PWA, English and Sinhala (EN / සිං).
 
+<!-- SCREENSHOTS -->
+
+## Features
+
+- **Where is each mould:** live location of every mould and die, with direct mounting on a machine and all
+  other moves through the Isolation Area.
+- **Condition and work:** status, blocked cavities (limited run), shots to service, work logs with pictures,
+  problem reports.
+- **Racks:** zones, rows and pallet positions in the Mould Room, with free capacity checks.
+- **Roles and access:** System Administrator, Super Admin, Admin, Production Supervisor, Mould Technician,
+  Mould Maker, Executive; editable role permissions and per-user grants with expiry; full audit log.
+- **Configurable:** locations, statuses, move rules, roles, lists, limits and texts are edited in the app.
+- **Everywhere on the LAN:** public read-only view, PWA, Windows and Android apps, LAN HTTPS with passkeys.
+
+## Documentation
+
+| Topic | Where |
+| --- | --- |
+| Manual server deployment (clone, Docker, HTTPS, updates, backups) | [deploy/server/README.md](deploy/server/README.md), [Word guide, English + සිංහල](docs/deployment/Mould-Tracker-Manual-Deployment-Guide.docx) |
+| LAN HTTPS, certificates, passkeys | [deploy/LOCAL-HTTPS.md](deploy/LOCAL-HTTPS.md) |
+| Windows and Android apps | [native/README.md](native/README.md) |
+| User and admin guides | [docs/README.md](docs/README.md) |
+
+## License
+
+Proprietary, all rights reserved. See [LICENSE](LICENSE). The code is visible for reference only; using,
+copying or deploying it needs written permission. Third-party packages keep their own licences.
+
 ```
 tool-tracker/
 ├── backend/                  Express 5 + Mongoose (plain JavaScript)

@@ -2,6 +2,7 @@
   "name": "tool-tracker-backend",
   "version": "2.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "nodemon index.js",

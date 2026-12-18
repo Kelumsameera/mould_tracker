@@ -1,0 +1,25 @@
+Mould Tracker
+Copyright (c) 2026 Kelum Sameera. All rights reserved.
+
+This software and its source code, documentation, images and other files in this
+repository (the "Software") are proprietary.
+
+The Software is made visible on GitHub for reference only. No licence is granted to
+use, copy, modify, merge, publish, distribute, sublicense, sell, host or deploy the
+Software, in whole or in part, without the prior written permission of the copyright
+holder.
+
+Permission requests: contact the copyright holder through the GitHub repository
+https://github.com/Kelumsameera/mould_tracker
+
+Third-party components (for example the npm packages listed in backend/package.json,
+frontend/package.json and native/desktop/package.json, and the Docker images used in
+compose.yaml) are licensed by their own authors under their own licences. Nothing in
+this notice changes those licences.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
