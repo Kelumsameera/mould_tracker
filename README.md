@@ -4,7 +4,25 @@ Tracks where every injection mould and extrusion die is (machine, Production Flo
 Mould Room rack, Tool Room, Workshop, Out of Service), what state it is in, and who did what.
 Next.js frontend + Express/MongoDB backend, installable as a PWA, English and Sinhala (EN / සිං).
 
-<!-- SCREENSHOTS -->
+## Screenshots
+
+Both views are available without signing in. These browser screenshots use fictional data. Select an image to see it at full size.
+
+### Find a mould
+
+Search by tool ID, item description, machine or rack. Each card shows the mould’s status and current location.
+
+| Desktop (1440 × 850) | Mobile (390 × 844) |
+| --- | --- |
+| [<img src="docs/screenshots/search-desktop.png" alt="Desktop search with location filters and a three-column grid of mould cards" width="720">](docs/screenshots/search-desktop.png) | [<img src="docs/screenshots/search-mobile.png" alt="Mobile search with location filters and stacked mould cards" width="196">](docs/screenshots/search-mobile.png) |
+
+### Rack view
+
+Choose a zone or search for a mould to see occupied and empty positions in the Mould Room.
+
+| Desktop (1440 × 850) | Mobile (390 × 844) |
+| --- | --- |
+| [<img src="docs/screenshots/racks-desktop.png" alt="Desktop rack view showing occupied and empty positions across two zones" width="720">](docs/screenshots/racks-desktop.png) | [<img src="docs/screenshots/racks-mobile.png" alt="Mobile rack view with a zone selector, search field and rack positions" width="196">](docs/screenshots/racks-mobile.png) |
 
 ## Features
 
